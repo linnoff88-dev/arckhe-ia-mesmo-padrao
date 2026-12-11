@@ -16,4 +16,4 @@ Chamada revista em 09/12/2026 (Nei: "a chamada também do projeto: Claude, Codex
 - Manchete EN: Each AI works its own way? · One of them forgets the rule. · One rule, one lock.
 - Manchete ES: ¿Cada IA entrega a su manera? · Una de ellas olvida la regla. · Una regla, un freno.
 - Portal: ia-mesmo-padrao — Claude, Codex e bot juntos: uma regra, uma trava, um padrão
-- Fecho: Qual regra uma das suas IAs já esqueceu? O kit é grátis no inema.club, direto na internet.
+- Fecho: Qual regra uma das suas IAs já esqueceu? O kit é grátis no arckhe, direto na internet.

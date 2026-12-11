@@ -1,6 +1,6 @@
 # La IA con un solo estándar — Claude, Codex y bot juntos
 
-[![La IA con un solo estándar](guia/assets/banner-es.jpg)](https://inematds.github.io/ia-mesmo-padrao/guia/es/)
+[![La IA con un solo estándar](capa/capa.png)](https://linnoff88-dev.github.io/arckhe-ia-mesmo-padrao/guia/es/)
 
 [Português](README.md) · [English](README.en.md) · Español
 
@@ -8,11 +8,11 @@
 
 Usas Claude, Codex y un bot en el mismo trabajo y quieres que los tres entreguen resultados de la misma manera. Escribir la regla una sola vez es el primer paso, pero no basta: este kit combina la regla con un freno en el push y un gancho en los comandos, que se aplican a los tres. Una verificación muestra cuándo alguna de las piezas se quedó atrás. El ejercicio crea un aviso de mantenimiento y puedes probar todo de forma local.
 
-[Lee la guía](https://inematds.github.io/ia-mesmo-padrao/guia/es/) · [Constrúyelo desde cero](PLAYBOOK.es.md)
+[Lee la guía](https://linnoff88-dev.github.io/arckhe-ia-mesmo-padrao/guia/es/) · [Constrúyelo desde cero](PLAYBOOK.es.md)
 
-### Cómo lo hizo Nei en INEMA
+### Cómo lo hizo Nei en ARCKHÉ AI
 
-El 9 de diciembre de 2026, INEMA puso la regla común en el archivo global de Claude. Codex recibió una copia derivada, con una rutina que avisa cuando cambia la fuente. El bot v3 empezó a indicarles a Claude y Codex que leyeran la misma regla y usaran la misma habilidad en cada tarea.
+El 9 de diciembre de 2026, ARCKHÉ AI puso la regla común en el archivo global de Claude. Codex recibió una copia derivada, con una rutina que avisa cuando cambia la fuente. El bot v3 empezó a indicarles a Claude y Codex que leyeran la misma regla y usaran la misma habilidad en cada tarea.
 
 Ese mismo día, una auditoría mostró que eso no bastaba. Codex tenía la regla correcta y aun así publicó 7 guías fuera del estándar. La habilidad todavía apuntaba a la plantilla de página antigua, las sesiones que llevaban horas abiertas no volvieron a leer la regla, la verificación no miraba la estructura nueva de la guía y nada se verificaba antes del push. Por eso el método incorporó cuatro piezas más:
 
@@ -36,7 +36,7 @@ El kit reproduce el método a pequeña escala. Cada punto de entrada usa el text
 Requiere Python 3.10 o posterior y git. La verificación local usa la biblioteca estándar, sin dependencias externas. Para generar contenido con IA, instala las CLI `claude` y `codex` e inicia sesión con tus cuentas. El kit es gratuito y el uso de las CLI depende de tu cuenta. El ejercicio se puede hacer sin un servicio de mensajería.
 
 ```bash
-git clone https://github.com/inematds/ia-mesmo-padrao.git
+git clone https://github.com/linnoff88-dev/arckhe-ia-mesmo-padrao.git
 cd ia-mesmo-padrao
 python3 -m unittest discover -s tests -v
 python3 kit/aviso.py conferir kit/caso.json kit/exemplo.txt

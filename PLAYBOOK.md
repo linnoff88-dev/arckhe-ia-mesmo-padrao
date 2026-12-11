@@ -51,7 +51,7 @@ tests/test_juntos.py Testes da trava, do gancho e do drift
 🧠 Você.
 
 ```bash
-git clone https://github.com/inematds/ia-mesmo-padrao.git
+git clone https://github.com/linnoff88-dev/arckhe-ia-mesmo-padrao.git
 cd ia-mesmo-padrao
 python3 -m unittest discover -s tests -v
 ```
@@ -134,7 +134,7 @@ cat .padrao-confere
 
 O arquivo `.padrao-confere` tem uma linha com o comando de conferência (neste repositório, a suíte de testes). Se a conferência reprovar, o push é barrado e o motivo aparece. A trava devolve a vez aos hooks locais que o repositório já tinha (como o do git-lfs). Para uma exceção consciente, use `PADRAO_LIBERA="<motivo>" git push`, que fica registrado em `.git/padrao-trava.log`.
 
-A trava só vale o que a conferência mede. No INEMA, a conferência antiga não olhava a estrutura nova do guia, e a trava deixaria passar guia errado: ela foi endurecida para medir o padrão inteiro. Duas regras evitam o mesmo buraco aqui: (1) cada item do `PADRAO.md` tem um teste em `.padrao-confere`; (2) a exceção (`PADRAO_LIBERA`, ou uma opção do tipo "pular conferência") vale só para uma lista fechada de casos antigos, nunca para trabalho novo. Quando o padrão mudar, deixe um modelo só: mova o antigo para uma pasta de histórico, para nenhuma IA copiá-lo por engano.
+A trava só vale o que a conferência mede. No ARCKHÉ AI, a conferência antiga não olhava a estrutura nova do guia, e a trava deixaria passar guia errado: ela foi endurecida para medir o padrão inteiro. Duas regras evitam o mesmo buraco aqui: (1) cada item do `PADRAO.md` tem um teste em `.padrao-confere`; (2) a exceção (`PADRAO_LIBERA`, ou uma opção do tipo "pular conferência") vale só para uma lista fechada de casos antigos, nunca para trabalho novo. Quando o padrão mudar, deixe um modelo só: mova o antigo para uma pasta de histórico, para nenhuma IA copiá-lo por engano.
 
 **Cada envio deixa rastro.** Cada linha do `.git/padrao-trava.log` diz o resultado, quem enviou (`agente=claude`, `codex`, `humano`, ou o nome em `PADRAO_AGENTE` para qualquer outro agente), a versão da regra (`padrao=`, os 12 primeiros caracteres do hash do `kit/PADRAO.md`), o commit e, quando barra, o motivo. Uma entrega com hash diferente do `PADRAO.md` atual foi feita com a regra velha: é o sinal de sessão que precisa ser reaberta.
 

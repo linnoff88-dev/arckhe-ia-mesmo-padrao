@@ -1,6 +1,6 @@
 # One Standard for AI — Claude, Codex and a bot together
 
-[![One Standard for AI](guia/assets/banner-en.jpg)](https://inematds.github.io/ia-mesmo-padrao/guia/en/)
+[![One Standard for AI](capa/capa.png)](https://linnoff88-dev.github.io/arckhe-ia-mesmo-padrao/guia/en/)
 
 [Português](README.md) · English · [Español](README.es.md)
 
@@ -8,13 +8,13 @@
 
 You use Claude, Codex and a bot for the same work, and you want all three to deliver to the same standard. Writing the rule once is the first step. This kit pairs that rule with a push lock and a command hook that apply to all three. A check shows when any component has fallen behind. The exercise creates a maintenance notice, and you can test everything locally.
 
-[Read the guide](https://inematds.github.io/ia-mesmo-padrao/guia/en/) · [Build it from scratch](PLAYBOOK.en.md)
+[Read the guide](https://linnoff88-dev.github.io/arckhe-ia-mesmo-padrao/guia/en/) · [Build it from scratch](PLAYBOOK.en.md)
 
-### How Nei did it at INEMA
+### How Nei did it at ARCKHÉ AI
 
-On December 9, 2026, INEMA put the shared rule in Claude’s global file. Codex received a copy derived from that file, with a routine that alerts you when the source changes. The v3 bot began telling Claude and Codex to read the same rule and use the same skill for each task.
+On December 9, 2026, ARCKHÉ AI put the shared rule in Claude’s global file. Codex received a copy derived from that file, with a routine that alerts you when the source changes. The v3 bot began telling Claude and Codex to read the same rule and use the same skill for each task.
 
-An audit that same day found that Codex had published seven guides that fell outside the standard even though it had the right rule. The skill still pointed to the old page template, sessions that had been open for hours hadn’t reread the rule, the check didn’t look at the new guide structure, and nothing was checked before the push. INEMA added four components to the method.
+An audit that same day found that Codex had published seven guides that fell outside the standard even though it had the right rule. The skill still pointed to the old page template, sessions that had been open for hours hadn’t reread the rule, the check didn’t look at the new guide structure, and nothing was checked before the push. ARCKHÉ AI added four components to the method.
 
 1. **A push lock.** Git runs the check before each push and blocks anything that falls outside the standard. Because the lock runs in Git, it applies to Claude, Codex, the bot and any scheduler. The lock is only as good as the check behind it: ours was tightened to cover the whole standard, and exceptions are logged and only apply to a closed list of old cases.
 2. **The same hook in both terminals.** Before running a command, Claude and Codex check the same list of locks, including one that blocks the use of a local model without approval. Codex requires one-time approval for the new hook.
@@ -36,7 +36,7 @@ The kit reproduces the method on a small scale. Each entry point uses the text i
 Requires Python 3.10 or later and Git. The local check uses only the standard library. To generate output with AI, install the `claude` and `codex` CLIs and sign in to your accounts. The kit is free, and CLI access depends on your account. The exercise requires no messaging service.
 
 ```bash
-git clone https://github.com/inematds/ia-mesmo-padrao.git
+git clone https://github.com/linnoff88-dev/arckhe-ia-mesmo-padrao.git
 cd ia-mesmo-padrao
 python3 -m unittest discover -s tests -v
 python3 kit/aviso.py conferir kit/caso.json kit/exemplo.txt

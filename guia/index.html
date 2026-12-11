@@ -1,17 +1,18 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
+<link rel="icon" href="/capa/favicon.ico" type="image/x-icon">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>IA no Mesmo Padrão — Claude, Codex e bot juntos</title>
 <meta name="description" content="Faça Claude, Codex e bot trabalharem juntos: uma regra, uma trava no push e o mesmo gancho nos comandos, conferidos pelo mesmo critério.">
 <meta property="og:title" content="IA no Mesmo Padrão — Claude, Codex e bot juntos">
 <meta property="og:description" content="Cada IA entrega de um jeito? Uma delas esquece a regra. Uma regra, uma trava.">
-<link rel="canonical" href="https://inematds.github.io/ia-mesmo-padrao/guia/">
-<meta property="og:image" content="https://inematds.github.io/ia-mesmo-padrao/guia/assets/banner.jpg">
-<link rel="alternate" hreflang="pt-BR" href="https://inematds.github.io/ia-mesmo-padrao/guia/">
-<link rel="alternate" hreflang="en" href="https://inematds.github.io/ia-mesmo-padrao/guia/en/">
-<link rel="alternate" hreflang="es" href="https://inematds.github.io/ia-mesmo-padrao/guia/es/">
+<link rel="canonical" href="https://linnoff88-dev.github.io/arckhe-ia-mesmo-padrao/guia/">
+<meta property="og:image" content="https://linnoff88-dev.github.io/arckhe-ia-mesmo-padrao/guia/assets/banner.jpg">
+<link rel="alternate" hreflang="pt-BR" href="https://linnoff88-dev.github.io/arckhe-ia-mesmo-padrao/guia/">
+<link rel="alternate" hreflang="en" href="https://linnoff88-dev.github.io/arckhe-ia-mesmo-padrao/guia/en/">
+<link rel="alternate" hreflang="es" href="https://linnoff88-dev.github.io/arckhe-ia-mesmo-padrao/guia/es/">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
@@ -19,18 +20,18 @@
   :root{
     --bg:#0c0c10; --bg2:#14141b; --card:#16161e; --line:#272730; --dash:#4b4b5a;
     --txt:#e9e9ee; --mut:#9a9aa6;
-    --fill:#FACC15; --tinta:#1a1206; --amb-t:#FACC15; --amb:#FACC15;
-    --link:#FACC15; --foco:#FACC15; --dica:#16161e; --dica-b:#FACC15;
-    --sky:#38bdf8; --pro:#cbd5e1; --azul:#3B9EFF;
-    --bad:#F0918A; --badbg:#2a1214; --ok:#7CE0C6;
+    --fill:#6C67BD; --tinta:#0a0a14; --amb-t:#6C67BD; --amb:#6C67BD;
+    --link:#6C67BD; --foco:#6C67BD; --dica:#16161e; --dica-b:#6C67BD;
+    --sky:#697B93; --pro:#cbd5e1; --azul:#3B9EFF;
+    --bad:#F0918A; --badbg:#2a1214; --ok:#6C67BD;
     color-scheme:dark;
   }
   body.light{
     --bg:#f6f7f9; --bg2:#eceef2; --card:#ffffff; --line:#e1e3ea; --dash:#b4b7c4;
     --txt:#1a1a22; --mut:#5b5b68;
-    --amb-t:#1a1a22; --amb:#a16207; --link:#854d0e; --foco:#1a1a22;
-    --dica:#FEF9C3; --dica-b:#EAB308;
-    --sky:#0369a1; --pro:#b45309; --azul:#0b63c4;
+    --amb-t:#1a1a22; --amb:#6C67BD; --link:#6C67BD; --foco:#1a1a22;
+    --dica:#6C67BD; --dica-b:#6C67BD;
+    --sky:#697B93; --pro:#b45309; --azul:#0b63c4;
     --bad:#A83426; --badbg:#fdecea; --ok:#0E6B55;
     color-scheme:light;
   }
@@ -41,7 +42,7 @@
   h1,h2,h3{font-family:Sora,system-ui,sans-serif;margin:0;line-height:1.12;letter-spacing:-.02em}
   p{margin:0}
   a{color:var(--link);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
-  body.light a{text-decoration-color:#FACC15;text-decoration-thickness:3px}
+  body.light a{text-decoration-color:#6C67BD;text-decoration-thickness:3px}
   :focus-visible{outline:2px solid var(--foco);outline-offset:3px;border-radius:4px}
   svg{flex:none}
   code,.mono{font-family:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace}
@@ -55,7 +56,7 @@
   .topo a{text-decoration:none;font:600 .875rem Sora,sans-serif}
   .marca{display:inline-flex;align-items:center;gap:7px}
   .marca .logo{color:var(--amb-t)}
-  .marca .inema{color:var(--sky)} .marca .pro{color:var(--pro)} .marca .sep{color:var(--mut);opacity:.6}
+  .marca .arckhe{color:var(--sky)} .marca .pro{color:var(--pro)} .marca .sep{color:var(--mut);opacity:.6}
   .menu{display:flex;gap:4px 18px;flex-wrap:wrap}
   .menu a{color:var(--mut)} .menu a:hover{color:var(--txt)}
   .lang{display:inline-flex;gap:2px}
@@ -68,11 +69,11 @@
   .marcao{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 14px;margin-bottom:16px}
   .marcao .nm{font:800 clamp(2rem,4.4vw,2.9rem)/1 Sora,sans-serif;letter-spacing:-.01em;text-transform:uppercase;color:var(--azul)}
   .marcao .esp{font:800 clamp(.95rem,1.7vw,1.15rem)/1.25 Sora,sans-serif;letter-spacing:.05em;text-transform:uppercase;color:var(--amb-t)}
-  body.light .marcao .esp{background:linear-gradient(transparent 55%,#FACC15 55%);padding:0 .2em}
+  body.light .marcao .esp{background:linear-gradient(transparent 55%,#6C67BD 55%);padding:0 .2em}
   .manchete{display:block;font-size:clamp(1.7rem,3.6vw,2.5rem);font-weight:800;line-height:1.08;letter-spacing:-.03em}
   .manchete .l{display:block;text-wrap:balance}
   .manchete em{font-style:normal;color:var(--amb-t)}
-  body.light .manchete em{background:linear-gradient(transparent 62%,#FACC15 62%)}
+  body.light .manchete em{background:linear-gradient(transparent 62%,#6C67BD 62%)}
   .lead{font-size:clamp(1.05rem,1.45vw,1.18rem);line-height:1.55;margin-top:18px;max-width:34em}
   .cta{display:flex;flex-wrap:wrap;gap:12px}
   .btn{display:inline-flex;align-items:center;justify-content:center;gap:.55em;min-height:50px;padding:.7em 1.3em;border-radius:10px;border:1px solid var(--fill);background:var(--fill);color:var(--tinta);font:800 1rem Sora,sans-serif;text-decoration:none;cursor:pointer}
@@ -241,7 +242,7 @@
   footer .wrap{display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center;justify-content:space-between}
   footer nav{display:flex;flex-wrap:wrap;gap:6px 18px}
   footer a{color:var(--mut)}
-  footer a.inema{color:var(--sky)}
+  footer a.arckhe{color:var(--sky)}
   .tema{background:transparent;border:1px solid var(--line);color:var(--mut);border-radius:10px;min-height:40px;padding:.4em .9em;font:600 .875rem Sora,sans-serif;cursor:pointer}
 
   @media (max-width:900px){
@@ -296,14 +297,14 @@
 </head>
 <body>
 <div class="topo"><div class="wrap">
-  <span class="marca"><a class="logo" href="#top">IA no Mesmo Padrão</a> <span class="sep" aria-hidden="true">|</span> <a class="inema" href="https://inema.club" target="_blank" rel="noopener">INEMA.CLUB</a> <span class="sep" aria-hidden="true">-</span> <a class="pro" href="https://inema.pro" target="_blank" rel="noopener">PRO</a></span>
+  <span class="marca"><a class="logo" href="#top">IA no Mesmo Padrão</a> <span class="sep" aria-hidden="true">|</span> <a class="arckhe" href="https://linnoff88-dev.github.io/arckhe-ia-mesmo-padrao" target="_blank" rel="noopener">ARCKHÉ AI</a></span>
   <nav class="menu" aria-label="Seções"><a href="#passos">Como funciona</a><a href="#importantes">Questões</a><a href="#comecar">Na prática</a><a href="#prova">Medido</a></nav>
   <span class="lang" aria-label="Idioma"><a class="on" href="./" aria-current="true">PT</a><a href="en/">EN</a><a href="es/">ES</a></span>
 </div></div>
 <header class="hero" id="top"><div class="wrap">
   <div class="h-top"><h1><span class="marcao"><span class="nm">IA no Mesmo Padrão</span> <span class="esp">Claude, Codex e bot juntos</span></span><span class="vh">. </span>
   <span class="manchete"><span class="l">Cada IA entrega de um jeito?</span> <span class="l">Uma delas esquece a regra.</span> <span class="l"><em>Uma regra, uma trava.</em></span></span></h1>
-  <p class="lead">Escreva a regra uma vez. Antes de cada envio, uma conferência barra o que saiu fora do padrão, e uma checagem antes de cada comando impede atalhos. Em 09/12/2026, no INEMA, a regra certa não impediu o Codex de publicar 7 guias fora do padrão, e cada um teve de ser refeito. Com a trava, o Claude, o Codex e o bot entregam pelo mesmo critério.</p></div>
+  <p class="lead">Escreva a regra uma vez. Antes de cada envio, uma conferência barra o que saiu fora do padrão, e uma checagem antes de cada comando impede atalhos. Em 09/12/2026, no ARCKHÉ AI, a regra certa não impediu o Codex de publicar 7 guias fora do padrão, e cada um teve de ser refeito. Com a trava, o Claude, o Codex e o bot entregam pelo mesmo critério.</p></div>
   <figure class="f2"><img src="assets/banner.jpg" alt="IA no Mesmo Padrão. Claude, Codex e bot juntos." width="1400" height="788"></figure>
   <div class="h-bot"><div class="cta"><a class="btn" href="#comecar">Copiar o pedido e começar</a><a class="btn ghost" href="#passos">Ver como funciona</a></div>
   <ul class="fatos"><li>● Kit gratuito e aberto.</li><li>● Teste local com um aviso fictício.</li><li>● 22 checagens automatizadas no kit.</li></ul></div>
@@ -331,10 +332,10 @@
 </div></section>
 <section id="jeitos"><div class="wrap">
   <p class="kicker">As peças</p><h2>Uma regra, três entradas, uma trava, uma auditoria</h2>
-  <div class="col"><h3>Como o Nei Maldaner juntou as três ferramentas no INEMA</h3><p>No INEMA, a regra principal fica no Claude. Quando ela muda, a cópia que o Codex lê é gerada de novo e comparada com a fonte, e o bot da equipe manda o motor escolhido seguir a mesma regra. Em 9 de dezembro, uma auditoria mostrou que isso não bastava: o Codex tinha a regra certa e publicou 7 guias fora do padrão, porque a habilidade ainda apontava o modelo de página antigo, a conferência não olhava a estrutura nova e nada conferia antes do envio. Desde então, a mesma trava no push, o mesmo gancho nos comandos e a mesma regra de retorno valem para os três, e uma conferência diária mostra a peça que ficou para trás. O kit usa a mesma ideia em um aviso simples.</p></div>
+  <div class="col"><h3>Como o Nei Maldaner juntou as três ferramentas no ARCKHÉ AI</h3><p>No ARCKHÉ AI, a regra principal fica no Claude. Quando ela muda, a cópia que o Codex lê é gerada de novo e comparada com a fonte, e o bot da equipe manda o motor escolhido seguir a mesma regra. Em 9 de dezembro, uma auditoria mostrou que isso não bastava: o Codex tinha a regra certa e publicou 7 guias fora do padrão, porque a habilidade ainda apontava o modelo de página antigo, a conferência não olhava a estrutura nova e nada conferia antes do envio. Desde então, a mesma trava no push, o mesmo gancho nos comandos e a mesma regra de retorno valem para os três, e uma conferência diária mostra a peça que ficou para trás. O kit usa a mesma ideia em um aviso simples.</p></div>
   <div class="jeitos-l">
     <article class="jeito-l"><div class="scan" data-anim><div class="ctl"><span class="exemplo" style="margin-left:0">exemplo</span><button type="button" data-btn>Pausar</button></div><p class="lbl">O aviso de manutenção, campo por campo</p><ol class="passos"><li class="ok"><span>Serviço</span><span class="v">Portal do aluno</span></li><li class="ok"><span>Janela</span><span class="v">sáb 19h–21h</span></li><li class="ok"><span>Impacto</span><span class="v">login fora do ar</span></li><li class="ok"><span>Próximo passo</span><span class="v">status.escola</span></li></ol><p class="veredito k">Completo: os quatro campos estão lá.</p></div><div class="jl-txt"><h3>A regra</h3><p class="bom">Ponha em palavras o que você já cobra da equipe.</p><p>O aviso tem quatro campos. A janela precisa sair do jeito que você informou, porque o leitor vai usar aquele horário para se planejar.</p></div></article>
-    <article class="jeito-l"><div class="scan" data-anim><div class="ctl"><span class="exemplo" style="margin-left:0">exemplo</span><button type="button" data-btn>Pausar</button></div><p class="lbl">O mesmo pedido, três entradas</p><ol class="passos"><li class="ok"><span>Claude</span><span class="v">lê a mesma regra</span></li><li class="ok"><span>Codex</span><span class="v">lê a mesma regra</span></li><li class="ok"><span>Bot → Claude ou Codex</span><span class="v">lê a mesma regra</span></li></ol><p class="veredito k">3 de 3 entradas com a mesma regra.</p></div><div class="jl-txt"><h3>As entradas</h3><p class="bom">Você escolhe por onde pedir.</p><p>No INEMA, o Claude usa a regra principal, o Codex recebe uma cópia atualizada e o bot orienta o motor a seguir a regra. No kit, todos recebem a mesma instrução para o aviso.</p></div></article>
+    <article class="jeito-l"><div class="scan" data-anim><div class="ctl"><span class="exemplo" style="margin-left:0">exemplo</span><button type="button" data-btn>Pausar</button></div><p class="lbl">O mesmo pedido, três entradas</p><ol class="passos"><li class="ok"><span>Claude</span><span class="v">lê a mesma regra</span></li><li class="ok"><span>Codex</span><span class="v">lê a mesma regra</span></li><li class="ok"><span>Bot → Claude ou Codex</span><span class="v">lê a mesma regra</span></li></ol><p class="veredito k">3 de 3 entradas com a mesma regra.</p></div><div class="jl-txt"><h3>As entradas</h3><p class="bom">Você escolhe por onde pedir.</p><p>No ARCKHÉ AI, o Claude usa a regra principal, o Codex recebe uma cópia atualizada e o bot orienta o motor a seguir a regra. No kit, todos recebem a mesma instrução para o aviso.</p></div></article>
     <article class="jeito-l"><div class="scan" data-anim><div class="ctl"><span class="exemplo" style="margin-left:0">exemplo</span><button type="button" data-btn>Pausar</button></div><p class="lbl">O pedido diz 19h; a IA devolveu 18h</p><ol class="passos"><li class="ok"><span>Serviço</span><span class="v">igual ao pedido</span></li><li class="neutro"><span>Janela no pedido</span><span class="v">sáb 19h–21h</span></li><li class="mal"><span>Janela na entrega</span><span class="v">sáb 18h–20h</span></li></ol><p class="veredito s">Revisão falhou: janela diferente do pedido.</p></div><div class="jl-txt"><h3>A conferência</h3><p class="bom">Faça o programa apontar o que está errado.</p><p>Um erro de horário aparece antes da entrega. Se o aviso passou, o leitor ainda pode conferir se a frase sobre o impacto conta o fato certo.</p></div></article>
     <article class="jeito-l"><div class="scan" data-anim><div class="ctl"><span class="exemplo" style="margin-left:0">exemplo</span><button type="button" data-btn>Pausar</button></div><p class="lbl">Um envio com a entrega reprovada</p><ol class="passos"><li class="neutro"><span>Quem envia</span><span class="v">Codex</span></li><li class="ok"><span>Versão da regra</span><span class="v">a de hoje</span></li><li class="mal"><span>Conferência</span><span class="v">reprovou</span></li><li class="mal"><span>Envio</span><span class="v">barrado</span></li><li class="mal"><span>Comando proibido</span><span class="v">barrado nos 2 terminais</span></li></ol><p class="veredito s">Barrado e registrado; o gancho barra o comando proibido.</p></div><div class="jl-txt"><h3>A trava e o gancho</h3><p class="bom">Faça o padrão valer sem depender da memória da IA.</p><p>A trava fica no git e roda a conferência antes de cada envio. O gancho fica nos dois terminais e barra os comandos proibidos com a mesma mensagem. Os dois valem para qualquer IA que você usar.</p></div></article>
   
@@ -348,7 +349,7 @@
   </tbody></table></div>
 </div></section>
 <section id="importantes"><div class="wrap"><p class="kicker">Questões importantes</p><h2>O que você pode cobrar dos três?</h2>
-  <div class="jeito-l"><figure class="largo"><img src="assets/questao.jpg" alt="Uma lupa examina um item marcado numa lista de conferência." loading="lazy" width="760" height="507"></figure><div class="jl-txt"><h3>1. O aviso precisa sair com as mesmas palavras?</h3><p>Você combina os campos e os fatos que importam. “Consulte a página de status” e “Acompanhe pela página de status” podem servir igualmente. Trocar o horário muda um fato e deve reprovar.</p><h3>2. Quando chega o aviso de término?</h3><p>O bot pode avisar que recebeu seu pedido. A marca de término vem quando há um resultado conferido. Foi assim que o INEMA deu o mesmo sentido a “Terminei” no terminal e no celular.</p><h3>3. Se a regra está escrita, por que precisa de trava?</h3><p>Porque ler não é obedecer. Uma sessão aberta há horas continua com a regra antiga, e, se a habilidade ainda aponta um modelo antigo, a entrega sai no formato velho. A trava confere o resultado, não a intenção, e só vale o que a conferência mede: por isso ela precisa olhar o padrão inteiro. E como a trava da máquina pode ser desligada, a mesma conferência roda também no servidor do GitHub.</p><h3>4. Quando posso fechar o terminal?</h3><p>A resposta final lista tudo o que falta do pedido e onde cada item fica: rodando sozinho, esperando no bot, no terminal ou com você. Só quando nada depende da sessão ela diz que você pode fechar.</p></div></div>
+  <div class="jeito-l"><figure class="largo"><img src="assets/questao.jpg" alt="Uma lupa examina um item marcado numa lista de conferência." loading="lazy" width="760" height="507"></figure><div class="jl-txt"><h3>1. O aviso precisa sair com as mesmas palavras?</h3><p>Você combina os campos e os fatos que importam. “Consulte a página de status” e “Acompanhe pela página de status” podem servir igualmente. Trocar o horário muda um fato e deve reprovar.</p><h3>2. Quando chega o aviso de término?</h3><p>O bot pode avisar que recebeu seu pedido. A marca de término vem quando há um resultado conferido. Foi assim que o ARCKHÉ AI deu o mesmo sentido a “Terminei” no terminal e no celular.</p><h3>3. Se a regra está escrita, por que precisa de trava?</h3><p>Porque ler não é obedecer. Uma sessão aberta há horas continua com a regra antiga, e, se a habilidade ainda aponta um modelo antigo, a entrega sai no formato velho. A trava confere o resultado, não a intenção, e só vale o que a conferência mede: por isso ela precisa olhar o padrão inteiro. E como a trava da máquina pode ser desligada, a mesma conferência roda também no servidor do GitHub.</p><h3>4. Quando posso fechar o terminal?</h3><p>A resposta final lista tudo o que falta do pedido e onde cada item fica: rodando sozinho, esperando no bot, no terminal ou com você. Só quando nada depende da sessão ela diz que você pode fechar.</p></div></div>
 </div></section>
 <section id="precisa"><div class="wrap"><p class="kicker">Antes de instalar</p><h2>Comece pequeno, com uma tarefa que você conhece</h2>
   <div class="cartoes3"><article class="bloco"><h3>Uma tarefa de cada vez</h3><p>Escolha um aviso, um relatório curto ou uma resposta que sua equipe envia sempre.</p></article><article class="bloco"><h3>Um exemplo esperado</h3><p>Guarde um pedido e uma saída de referência. Compare quando trocar de ferramenta.</p></article><article class="bloco"><h3>Uma decisão humana</h3><p>Confira os pontos que exigem interpretação e defina quem dá a palavra final para publicar.</p></article></div>
@@ -357,28 +358,28 @@
   <p class="kicker">Na prática</p><h2>Peça para sua IA mostrar o caso antes de adaptar</h2>
   <ol class="tres"><li>Abra o Claude Code ou o Codex em uma pasta sua.</li><li>Copie o pedido abaixo. Leia a explicação e veja a checagem de exemplo.</li><li>Com o seu sim, faça a mesma prova para uma tarefa sua.</li></ol>
   <div class="pedido"><div class="pedido-barra"><p>Pedido para colar na sua IA</p><button class="btn" id="copiar" type="button"><span id="copiarTxt">Copiar o pedido</span></button></div>
-  <pre id="pedidoTxt">Leia o README e o playbook do kit em https://github.com/inematds/ia-mesmo-padrao. Explique como a mesma regra, a mesma trava e o mesmo gancho chegam ao Claude, ao Codex e ao bot. Mostre o aviso de exemplo e o que a conferência consegue medir. Espere meu sim antes de instalar ou editar algo. Com meu sim, rode os testes e me diga como adaptar a uma tarefa recorrente que eu escolher.</pre></div>
+  <pre id="pedidoTxt">Leia o README e o playbook do kit em https://github.com/linnoff88-dev/arckhe-ia-mesmo-padrao. Explique como a mesma regra, a mesma trava e o mesmo gancho chegam ao Claude, ao Codex e ao bot. Mostre o aviso de exemplo e o que a conferência consegue medir. Espere meu sim antes de instalar ou editar algo. Com meu sim, rode os testes e me diga como adaptar a uma tarefa recorrente que eu escolher.</pre></div>
   <span class="vh" id="aviso" role="status" aria-live="polite"></span>
   <div class="cartoes3"><article class="bloco"><h3>Quer só entender?</h3><p><a href="#passos">Veja o fluxo no guia</a>. Você pode começar com papel e uma lista de critérios.</p></article>
-  <article class="bloco"><h3>Onde baixar?</h3><p><a href="https://github.com/inematds/ia-mesmo-padrao">github.com/inematds/ia-mesmo-padrao</a></p></article>
-  <article class="bloco"><h3>Quer construir do zero?</h3><p><a href="https://github.com/inematds/ia-mesmo-padrao/blob/main/PLAYBOOK.md">Abra o playbook</a> e siga o exemplo até o bot.</p></article></div>
+  <article class="bloco"><h3>Onde baixar?</h3><p><a href="https://github.com/linnoff88-dev/arckhe-ia-mesmo-padrao">github.com/linnoff88-dev/arckhe-ia-mesmo-padrao</a></p></article>
+  <article class="bloco"><h3>Quer construir do zero?</h3><p><a href="https://github.com/linnoff88-dev/arckhe-ia-mesmo-padrao/blob/main/PLAYBOOK.md">Abra o playbook</a> e siga o exemplo até o bot.</p></article></div>
 </div></div></section>
 <section id="video"><div class="wrap"><p class="kicker">Vídeos</p><h2>Veja o que muda quando o padrão é um só</h2>
 <!-- VIDEO: entra o explicavideo do projeto quando publicado -->
 <a href="assets/aviso-teste.png">Ver a saída do caso de teste</a><figure class="largo"><img src="assets/aviso-teste.png" alt="Saída da simulação local do bot com o aviso de manutenção." loading="lazy" width="1280" height="720"></figure>
 <p class="sub">Vídeo em produção. Enquanto isso, confira a saída do teste abaixo.</p></div></section>
 <section id="prova"><div class="wrap"><p class="kicker">Medido</p><h2>O mesmo caso foi conferido nos três caminhos</h2>
-  <div class="numeros"><div class="numero"><b>3 de 3</b><span>entradas passaram pelo conferidor em 09/12/2026. Claude e Codex rodaram nos terminais, e o bot foi simulado localmente com Claude.</span></div><div class="numero"><b>22 de 22</b><span>testes automatizados passaram. Eles trocam o horário, barram um envio reprovado, mandam o mesmo comando proibido nos formatos do Claude e do Codex, conferem o registro de quem enviou e rodam a auditoria.</span></div><div class="numero"><b>1 trava, 2 terminais</b><span>no INEMA, em 09/12/2026, o Codex foi barrado pelo mesmo gancho do Claude num comando real.</span></div></div>
-<p><a href="https://github.com/inematds/ia-mesmo-padrao/tree/main/provas">Leia as quatro saídas da prova</a></p></div></section>
+  <div class="numeros"><div class="numero"><b>3 de 3</b><span>entradas passaram pelo conferidor em 09/12/2026. Claude e Codex rodaram nos terminais, e o bot foi simulado localmente com Claude.</span></div><div class="numero"><b>22 de 22</b><span>testes automatizados passaram. Eles trocam o horário, barram um envio reprovado, mandam o mesmo comando proibido nos formatos do Claude e do Codex, conferem o registro de quem enviou e rodam a auditoria.</span></div><div class="numero"><b>1 trava, 2 terminais</b><span>no ARCKHÉ AI, em 09/12/2026, o Codex foi barrado pelo mesmo gancho do Claude num comando real.</span></div></div>
+<p><a href="https://github.com/linnoff88-dev/arckhe-ia-mesmo-padrao/tree/main/provas">Leia as quatro saídas da prova</a></p></div></section>
 <section id="perguntas"><div class="wrap"><div class="col"><p class="kicker">Perguntas</p><h2>Antes de colocar em uso</h2>
   <div class="faq"><details><summary>Preciso criar um bot no Telegram?</summary><p>Você pode fazer a prova no computador. O modo bot do kit imita o encaminhamento de uma mensagem para o motor e devolve um resultado no terminal. O playbook explica onde ligar a prova ao seu bot existente.</p></details>
   <details><summary>Já uso regras no Claude e no Codex. Por onde começo?</summary><p>Escolha uma regra repetida nos dois e mova o conteúdo para um arquivo de referência comum. Rode um caso igual nos dois caminhos e compare a entrega.</p></details>
   <details><summary>O Codex não barrou o comando. E agora?</summary><p>O Codex pede para você aprovar um gancho novo uma vez, no terminal. Sem essa aprovação ele não roda. O playbook mostra onde aprovar e como provar que os dois terminais barram igual.</p></details>
   <details><summary>Vale para relatórios e publicações?</summary><p>Sim. Troque os critérios do aviso pelos campos e fatos do seu fluxo. Separe a redação, a conferência e a decisão de publicar.</p></details></div>
 </div></div></section>
-<section class="fecho"><div class="wrap"><h2>Qual regra uma das suas IAs já esqueceu?</h2><p>O kit é grátis no <a href="https://inema.club">inema.club</a>, direto na internet.</p><div class="cta"><a class="btn" href="#comecar">Copiar o pedido e começar</a></div></div></section>
+<section class="fecho"><div class="wrap"><h2>Qual regra uma das suas IAs já esqueceu?</h2><p>O kit é grátis no <a href="https://linnoff88-dev.github.io/arckhe-ia-mesmo-padrao">arckhe</a>, direto na internet.</p><div class="cta"><a class="btn" href="#comecar">Copiar o pedido e começar</a></div></div></section>
 </main>
-<footer><div class="wrap"><nav aria-label="Rodapé"><span>IA no Mesmo Padrão · INEMA</span><a class="inema" href="https://inema.club">INEMA.CLUB</a><a href="https://github.com/inematds/ia-mesmo-padrao">GitHub</a></nav><button class="tema" id="tema" type="button">Tema claro</button></div></footer>
+<footer><div class="wrap"><nav aria-label="Rodapé"><span>IA no Mesmo Padrão · ARCKHÉ AI</span><a class="arckhe" href="https://linnoff88-dev.github.io/arckhe-ia-mesmo-padrao">ARCKHÉ AI</a><a href="https://github.com/linnoff88-dev/arckhe-ia-mesmo-padrao">GitHub</a></nav><button class="tema" id="tema" type="button">Tema claro</button></div></footer>
 <script>
 /* Textos da interface (traduzir nas versões en/ e es/) */
 var T={temaClaro:'Tema claro',temaEscuro:'Tema escuro',copiado:'Copiado',avisoCopiado:'Pedido copiado.',selecione:'Selecione o texto e copie',pausar:'Pausar',repetir:'Repetir'};

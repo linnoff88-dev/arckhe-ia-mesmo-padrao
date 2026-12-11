@@ -1,17 +1,18 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+<link rel="icon" href="/capa/favicon.ico" type="image/x-icon">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>One Standard for AI — Claude, Codex and a bot together</title>
 <meta name="description" content="Make Claude, Codex and a bot work together with one rule, a lock on the push and the same command hook, all checked against the same criteria.">
 <meta property="og:title" content="One Standard for AI — Claude, Codex and a bot together">
 <meta property="og:description" content="Each AI works its own way? One of them forgets the rule. One rule, one lock.">
-<link rel="canonical" href="https://inematds.github.io/ia-mesmo-padrao/guia/en/">
-<meta property="og:image" content="https://inematds.github.io/ia-mesmo-padrao/guia/assets/banner-en.jpg">
-<link rel="alternate" hreflang="en" href="https://inematds.github.io/ia-mesmo-padrao/guia/">
-<link rel="alternate" hreflang="en" href="https://inematds.github.io/ia-mesmo-padrao/guia/en/">
-<link rel="alternate" hreflang="es" href="https://inematds.github.io/ia-mesmo-padrao/guia/es/">
+<link rel="canonical" href="https://linnoff88-dev.github.io/arckhe-ia-mesmo-padrao/guia/en/">
+<meta property="og:image" content="https://linnoff88-dev.github.io/arckhe-ia-mesmo-padrao/guia/assets/banner-en.jpg">
+<link rel="alternate" hreflang="en" href="https://linnoff88-dev.github.io/arckhe-ia-mesmo-padrao/guia/">
+<link rel="alternate" hreflang="en" href="https://linnoff88-dev.github.io/arckhe-ia-mesmo-padrao/guia/en/">
+<link rel="alternate" hreflang="es" href="https://linnoff88-dev.github.io/arckhe-ia-mesmo-padrao/guia/es/">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
@@ -19,18 +20,18 @@
   :root{
     --bg:#0c0c10; --bg2:#14141b; --card:#16161e; --line:#272730; --dash:#4b4b5a;
     --txt:#e9e9ee; --mut:#9a9aa6;
-    --fill:#FACC15; --tinta:#1a1206; --amb-t:#FACC15; --amb:#FACC15;
-    --link:#FACC15; --foco:#FACC15; --dica:#16161e; --dica-b:#FACC15;
-    --sky:#38bdf8; --pro:#cbd5e1; --azul:#3B9EFF;
-    --bad:#F0918A; --badbg:#2a1214; --ok:#7CE0C6;
+    --fill:#6C67BD; --tinta:#0a0a14; --amb-t:#6C67BD; --amb:#6C67BD;
+    --link:#6C67BD; --foco:#6C67BD; --dica:#16161e; --dica-b:#6C67BD;
+    --sky:#697B93; --pro:#cbd5e1; --azul:#3B9EFF;
+    --bad:#F0918A; --badbg:#2a1214; --ok:#6C67BD;
     color-scheme:dark;
   }
   body.light{
     --bg:#f6f7f9; --bg2:#eceef2; --card:#ffffff; --line:#e1e3ea; --dash:#b4b7c4;
     --txt:#1a1a22; --mut:#5b5b68;
-    --amb-t:#1a1a22; --amb:#a16207; --link:#854d0e; --foco:#1a1a22;
-    --dica:#FEF9C3; --dica-b:#EAB308;
-    --sky:#0369a1; --pro:#b45309; --azul:#0b63c4;
+    --amb-t:#1a1a22; --amb:#6C67BD; --link:#6C67BD; --foco:#1a1a22;
+    --dica:#6C67BD; --dica-b:#6C67BD;
+    --sky:#697B93; --pro:#b45309; --azul:#0b63c4;
     --bad:#A83426; --badbg:#fdecea; --ok:#0E6B55;
     color-scheme:light;
   }
@@ -41,7 +42,7 @@
   h1,h2,h3{font-family:Sora,system-ui,sans-serif;margin:0;line-height:1.12;letter-spacing:-.02em}
   p{margin:0}
   a{color:var(--link);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
-  body.light a{text-decoration-color:#FACC15;text-decoration-thickness:3px}
+  body.light a{text-decoration-color:#6C67BD;text-decoration-thickness:3px}
   :focus-visible{outline:2px solid var(--foco);outline-offset:3px;border-radius:4px}
   svg{flex:none}
   code,.mono{font-family:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace}
@@ -55,7 +56,7 @@
   .topo a{text-decoration:none;font:600 .875rem Sora,sans-serif}
   .marca{display:inline-flex;align-items:center;gap:7px}
   .marca .logo{color:var(--amb-t)}
-  .marca .inema{color:var(--sky)} .marca .pro{color:var(--pro)} .marca .sep{color:var(--mut);opacity:.6}
+  .marca .arckhe{color:var(--sky)} .marca .pro{color:var(--pro)} .marca .sep{color:var(--mut);opacity:.6}
   .menu{display:flex;gap:4px 18px;flex-wrap:wrap}
   .menu a{color:var(--mut)} .menu a:hover{color:var(--txt)}
   .lang{display:inline-flex;gap:2px}
@@ -68,11 +69,11 @@
   .marcao{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 14px;margin-bottom:16px}
   .marcao .nm{font:800 clamp(2rem,4.4vw,2.9rem)/1 Sora,sans-serif;letter-spacing:-.01em;text-transform:uppercase;color:var(--azul)}
   .marcao .esp{font:800 clamp(.95rem,1.7vw,1.15rem)/1.25 Sora,sans-serif;letter-spacing:.05em;text-transform:uppercase;color:var(--amb-t)}
-  body.light .marcao .esp{background:linear-gradient(transparent 55%,#FACC15 55%);padding:0 .2em}
+  body.light .marcao .esp{background:linear-gradient(transparent 55%,#6C67BD 55%);padding:0 .2em}
   .manchete{display:block;font-size:clamp(1.7rem,3.6vw,2.5rem);font-weight:800;line-height:1.08;letter-spacing:-.03em}
   .manchete .l{display:block;text-wrap:balance}
   .manchete em{font-style:normal;color:var(--amb-t)}
-  body.light .manchete em{background:linear-gradient(transparent 62%,#FACC15 62%)}
+  body.light .manchete em{background:linear-gradient(transparent 62%,#6C67BD 62%)}
   .lead{font-size:clamp(1.05rem,1.45vw,1.18rem);line-height:1.55;margin-top:18px;max-width:34em}
   .cta{display:flex;flex-wrap:wrap;gap:12px}
   .btn{display:inline-flex;align-items:center;justify-content:center;gap:.55em;min-height:50px;padding:.7em 1.3em;border-radius:10px;border:1px solid var(--fill);background:var(--fill);color:var(--tinta);font:800 1rem Sora,sans-serif;text-decoration:none;cursor:pointer}
@@ -241,7 +242,7 @@
   footer .wrap{display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center;justify-content:space-between}
   footer nav{display:flex;flex-wrap:wrap;gap:6px 18px}
   footer a{color:var(--mut)}
-  footer a.inema{color:var(--sky)}
+  footer a.arckhe{color:var(--sky)}
   .tema{background:transparent;border:1px solid var(--line);color:var(--mut);border-radius:10px;min-height:40px;padding:.4em .9em;font:600 .875rem Sora,sans-serif;cursor:pointer}
 
   @media (max-width:900px){
@@ -296,14 +297,14 @@
 </head>
 <body>
 <div class="topo"><div class="wrap">
-  <span class="marca"><a class="logo" href="#top">One Standard for AI</a> <span class="sep" aria-hidden="true">|</span> <a class="inema" href="https://inema.club" target="_blank" rel="noopener">INEMA.CLUB</a> <span class="sep" aria-hidden="true">-</span> <a class="pro" href="https://inema.pro" target="_blank" rel="noopener">PRO</a></span>
+  <span class="marca"><a class="logo" href="#top">One Standard for AI</a> <span class="sep" aria-hidden="true">|</span> <a class="arckhe" href="https://linnoff88-dev.github.io/arckhe-ia-mesmo-padrao" target="_blank" rel="noopener">ARCKHÉ AI</a></span>
   <nav class="menu" aria-label="Sections"><a href="#passos">How it works</a><a href="#importantes">Key questions</a><a href="#comecar">Try it</a><a href="#prova">Test results</a></nav>
   <span class="lang" aria-label="Language"><a href="../">PT</a><a class="on" href="./" aria-current="true">EN</a><a href="../es/">ES</a></span>
 </div></div>
 <header class="hero" id="top"><div class="wrap">
   <div class="h-top"><h1><span class="marcao"><span class="nm">One Standard for AI</span> <span class="esp">Claude, Codex and a bot together</span></span><span class="vh">. </span>
   <span class="manchete"><span class="l">Each AI works its own way?</span> <span class="l">One of them forgets the rule.</span> <span class="l"><em>One rule, one lock.</em></span></span></h1>
-  <p class="lead">Write the rule once. Before each upload, a check blocks work that misses the standard, and a check before each command stops shortcuts. On December 9, 2026, at INEMA, the right rule did not stop Codex from publishing 7 off-standard guides, and each one had to be redone. With the lock, Claude, Codex and the bot deliver by the same criteria.</p></div>
+  <p class="lead">Write the rule once. Before each upload, a check blocks work that misses the standard, and a check before each command stops shortcuts. On December 9, 2026, at ARCKHÉ AI, the right rule did not stop Codex from publishing 7 off-standard guides, and each one had to be redone. With the lock, Claude, Codex and the bot deliver by the same criteria.</p></div>
   <figure class="f2"><img src="../assets/banner-en.jpg" alt="One Standard for AI. Claude, Codex and a bot together." width="1400" height="788"></figure>
   <div class="h-bot"><div class="cta"><a class="btn" href="#comecar">Copy the prompt and get started</a><a class="btn ghost" href="#passos">See how it works</a></div>
   <ul class="fatos"><li>● Free and open kit.</li><li>● Local test with a fictional notice.</li><li>● 22 automated checks in the kit.</li></ul></div>
@@ -331,10 +332,10 @@
 </div></section>
 <section id="jeitos"><div class="wrap">
   <p class="kicker">The pieces</p><h2>One rule, three inputs, one lock, one audit</h2>
-  <div class="col"><h3>How Nei Maldaner brought the three tools together at INEMA</h3><p>At INEMA, the main rule lives in Claude. When it changes, the copy Codex reads is regenerated and compared with the source, and the team bot tells the chosen engine to follow the same rule. On December 9, an audit found a gap. Codex had the right rule and still published 7 guides that fell outside the standard because the skill still pointed to the old page template, the check did not look at the new structure, and nothing was checked before the push. Since then, all three have used the same lock on the push, the same command hook and the same rule for reporting results. A daily check shows which part is out of date. The kit applies the same idea to a simple notice.</p></div>
+  <div class="col"><h3>How Nei Maldaner brought the three tools together at ARCKHÉ AI</h3><p>At ARCKHÉ AI, the main rule lives in Claude. When it changes, the copy Codex reads is regenerated and compared with the source, and the team bot tells the chosen engine to follow the same rule. On December 9, an audit found a gap. Codex had the right rule and still published 7 guides that fell outside the standard because the skill still pointed to the old page template, the check did not look at the new structure, and nothing was checked before the push. Since then, all three have used the same lock on the push, the same command hook and the same rule for reporting results. A daily check shows which part is out of date. The kit applies the same idea to a simple notice.</p></div>
   <div class="jeitos-l">
     <article class="jeito-l"><div class="scan" data-anim><div class="ctl"><span class="exemplo" style="margin-left:0">example</span><button type="button" data-btn>Pause</button></div><p class="lbl">The maintenance notice, field by field</p><ol class="passos"><li class="ok"><span>Service</span><span class="v">Student portal</span></li><li class="ok"><span>Window</span><span class="v">Sat 7–9 pm</span></li><li class="ok"><span>Impact</span><span class="v">login down</span></li><li class="ok"><span>Next step</span><span class="v">status.school</span></li></ol><p class="veredito k">Complete: all four fields are there.</p></div><div class="jl-txt"><h3>The rule</h3><p class="bom">Write down what you already expect from your team.</p><p>The notice has four fields. The maintenance window must appear exactly as you provided it because readers will plan around those times.</p></div></article>
-    <article class="jeito-l"><div class="scan" data-anim><div class="ctl"><span class="exemplo" style="margin-left:0">example</span><button type="button" data-btn>Pause</button></div><p class="lbl">The same request, three inputs</p><ol class="passos"><li class="ok"><span>Claude</span><span class="v">reads the same rule</span></li><li class="ok"><span>Codex</span><span class="v">reads the same rule</span></li><li class="ok"><span>Bot → Claude or Codex</span><span class="v">reads the same rule</span></li></ol><p class="veredito k">3 of 3 inputs with the same rule.</p></div><div class="jl-txt"><h3>The inputs</h3><p class="bom">Choose where to send your request.</p><p>At INEMA, Claude uses the main rule, Codex receives an updated copy and the bot tells the engine to follow the rule. In the kit, all three get the same instruction for the notice.</p></div></article>
+    <article class="jeito-l"><div class="scan" data-anim><div class="ctl"><span class="exemplo" style="margin-left:0">example</span><button type="button" data-btn>Pause</button></div><p class="lbl">The same request, three inputs</p><ol class="passos"><li class="ok"><span>Claude</span><span class="v">reads the same rule</span></li><li class="ok"><span>Codex</span><span class="v">reads the same rule</span></li><li class="ok"><span>Bot → Claude or Codex</span><span class="v">reads the same rule</span></li></ol><p class="veredito k">3 of 3 inputs with the same rule.</p></div><div class="jl-txt"><h3>The inputs</h3><p class="bom">Choose where to send your request.</p><p>At ARCKHÉ AI, Claude uses the main rule, Codex receives an updated copy and the bot tells the engine to follow the rule. In the kit, all three get the same instruction for the notice.</p></div></article>
     <article class="jeito-l"><div class="scan" data-anim><div class="ctl"><span class="exemplo" style="margin-left:0">example</span><button type="button" data-btn>Pause</button></div><p class="lbl">The request says 7 pm; the AI returned 6 pm</p><ol class="passos"><li class="ok"><span>Service</span><span class="v">same as request</span></li><li class="neutro"><span>Window in request</span><span class="v">Sat 7–9 pm</span></li><li class="mal"><span>Window delivered</span><span class="v">Sat 6–8 pm</span></li></ol><p class="veredito s">Review failed: window differs from the request.</p></div><div class="jl-txt"><h3>The check</h3><p class="bom">Have the program flag what's wrong.</p><p>A time error shows up before delivery. If the notice passes, the reader can still check whether the impact statement accurately describes what will happen.</p></div></article>
     <article class="jeito-l"><div class="scan" data-anim><div class="ctl"><span class="exemplo" style="margin-left:0">example</span><button type="button" data-btn>Pause</button></div><p class="lbl">A push with a rejected delivery</p><ol class="passos"><li class="neutro"><span>Who pushes</span><span class="v">Codex</span></li><li class="ok"><span>Rule version</span><span class="v">today&#x27;s</span></li><li class="mal"><span>Check</span><span class="v">failed</span></li><li class="mal"><span>Push</span><span class="v">blocked</span></li><li class="mal"><span>Forbidden command</span><span class="v">blocked in both terminals</span></li></ol><p class="veredito s">Blocked and logged; the hook blocks the forbidden command.</p></div><div class="jl-txt"><h3>The lock and the hook</h3><p class="bom">Enforce the standard automatically.</p><p>The lock runs in Git and checks the result before each push. The hook runs in both terminals and blocks prohibited commands with the same message. Both apply regardless of which AI you use.</p></div></article>
   
@@ -348,7 +349,7 @@
   </tbody></table></div>
 </div></section>
 <section id="importantes"><div class="wrap"><p class="kicker">Key questions</p><h2>What can you expect from all three?</h2>
-  <div class="jeito-l"><figure class="largo"><img src="../assets/questao.jpg" alt="A magnifying glass examines a marked item on a checklist." loading="lazy" width="760" height="507"></figure><div class="jl-txt"><h3>1. Does the notice need to use the same words?</h3><p>You agree on which fields and facts matter. “Check the status page” and “Follow updates on the status page” can work equally well. Changing the time changes a fact and should fail the check.</p><h3>2. When does the completion notification arrive?</h3><p>The bot can acknowledge your request. The work is marked complete when the result has been checked. That's how INEMA made “Done” mean the same thing in the terminal and on the phone.</p><h3>3. If the rule is written down, why do you need a lock?</h3><p>A tool can read the rule and still get it wrong. A session that has been open for hours can keep using an old rule, and if the skill still points to an old template, the result comes out in the old format. The lock checks what the tool actually delivers, and it is only as good as its check: that is why the check must cover the whole standard. And because the lock on the machine can be switched off, the same check also runs on the GitHub server.</p><h3>4. When can I close the terminal?</h3><p>The final response lists everything still outstanding and where each item stands, whether it's running on its own, waiting in the bot or terminal, or waiting for you. It tells you that you can close the terminal only when nothing depends on the session.</p></div></div>
+  <div class="jeito-l"><figure class="largo"><img src="../assets/questao.jpg" alt="A magnifying glass examines a marked item on a checklist." loading="lazy" width="760" height="507"></figure><div class="jl-txt"><h3>1. Does the notice need to use the same words?</h3><p>You agree on which fields and facts matter. “Check the status page” and “Follow updates on the status page” can work equally well. Changing the time changes a fact and should fail the check.</p><h3>2. When does the completion notification arrive?</h3><p>The bot can acknowledge your request. The work is marked complete when the result has been checked. That's how ARCKHÉ AI made “Done” mean the same thing in the terminal and on the phone.</p><h3>3. If the rule is written down, why do you need a lock?</h3><p>A tool can read the rule and still get it wrong. A session that has been open for hours can keep using an old rule, and if the skill still points to an old template, the result comes out in the old format. The lock checks what the tool actually delivers, and it is only as good as its check: that is why the check must cover the whole standard. And because the lock on the machine can be switched off, the same check also runs on the GitHub server.</p><h3>4. When can I close the terminal?</h3><p>The final response lists everything still outstanding and where each item stands, whether it's running on its own, waiting in the bot or terminal, or waiting for you. It tells you that you can close the terminal only when nothing depends on the session.</p></div></div>
 </div></section>
 <section id="precisa"><div class="wrap"><p class="kicker">Before you install</p><h2>Start small with a task you know</h2>
   <div class="cartoes3"><article class="bloco"><h3>One task at a time</h3><p>Choose a notice, a short report or a reply that your team sends regularly.</p></article><article class="bloco"><h3>An example of the expected result</h3><p>Save a request and a reference output. Compare results when you switch tools.</p></article><article class="bloco"><h3>A human decision</h3><p>Review the points that require judgment and decide who gives final approval to publish.</p></article></div>
@@ -357,28 +358,28 @@
   <p class="kicker">Try it</p><h2>Ask your AI to show you the example before adapting it</h2>
   <ol class="tres"><li>Open Claude Code or Codex in a folder of your own.</li><li>Copy the prompt below. Read the explanation and see the example check.</li><li>Once you give the go-ahead, run the same test on a task of your own.</li></ol>
   <div class="pedido"><div class="pedido-barra"><p>Prompt to paste into your AI</p><button class="btn" id="copiar" type="button"><span id="copiarTxt">Copy the prompt</span></button></div>
-  <pre id="pedidoTxt">Read the kit's README.en.md and PLAYBOOK.en.md at https://github.com/inematds/ia-mesmo-padrao. Explain how Claude, Codex and the bot use the same rule, lock and hook. Show me the sample notice and what the check can measure. Wait for my approval before installing or editing anything. Once I approve, run the tests and tell me how to adapt the kit to a recurring task I choose.</pre></div>
+  <pre id="pedidoTxt">Read the kit's README.en.md and PLAYBOOK.en.md at https://github.com/linnoff88-dev/arckhe-ia-mesmo-padrao. Explain how Claude, Codex and the bot use the same rule, lock and hook. Show me the sample notice and what the check can measure. Wait for my approval before installing or editing anything. Once I approve, run the tests and tell me how to adapt the kit to a recurring task I choose.</pre></div>
   <span class="vh" id="aviso" role="status" aria-live="polite"></span>
   <div class="cartoes3"><article class="bloco"><h3>Just want to see how it works?</h3><p><a href="#passos">See the workflow in the guide</a>. You can start with a sheet of paper and a list of criteria.</p></article>
-  <article class="bloco"><h3>Where can I download it?</h3><p><a href="https://github.com/inematds/ia-mesmo-padrao">github.com/inematds/ia-mesmo-padrao</a></p></article>
-  <article class="bloco"><h3>Want to build it from scratch?</h3><p><a href="https://github.com/inematds/ia-mesmo-padrao/blob/main/PLAYBOOK.en.md">Open the playbook</a> and follow the example all the way to the bot.</p></article></div>
+  <article class="bloco"><h3>Where can I download it?</h3><p><a href="https://github.com/linnoff88-dev/arckhe-ia-mesmo-padrao">github.com/linnoff88-dev/arckhe-ia-mesmo-padrao</a></p></article>
+  <article class="bloco"><h3>Want to build it from scratch?</h3><p><a href="https://github.com/linnoff88-dev/arckhe-ia-mesmo-padrao/blob/main/PLAYBOOK.en.md">Open the playbook</a> and follow the example all the way to the bot.</p></article></div>
 </div></div></section>
 <section id="video"><div class="wrap"><p class="kicker">Videos</p><h2>See what changes when all three use one standard</h2>
 <!-- VIDEO: entra o explicavideo do projeto quando publicado -->
 <a href="../assets/aviso-teste.png">View the test output</a><figure class="largo"><img src="../assets/aviso-teste.png" alt="Output from the local bot simulation showing the maintenance notice." loading="lazy" width="1280" height="720"></figure>
 <p class="sub">The video is in production. In the meantime, take a look at the test output below.</p></div></section>
 <section id="prova"><div class="wrap"><p class="kicker">Test results</p><h2>The same case was checked across all three paths</h2>
-  <div class="numeros"><div class="numero"><b>3 out of 3</b><span>inputs passed the check on December 9, 2026. Claude and Codex ran in their CLIs, and the bot was simulated locally with Claude.</span></div><div class="numero"><b>22 out of 22</b><span>automated tests passed. The tests change the time, verify that a failed check blocks a push, submit the same prohibited command in the formats Claude and Codex use, check the log of who pushed and run the audit.</span></div><div class="numero"><b>1 lock, 2 terminals</b><span>at INEMA on December 9, 2026, the same hook used by Claude blocked a real command in Codex.</span></div></div>
-<p><a href="https://github.com/inematds/ia-mesmo-padrao/tree/main/provas">Read the four test outputs</a></p></div></section>
+  <div class="numeros"><div class="numero"><b>3 out of 3</b><span>inputs passed the check on December 9, 2026. Claude and Codex ran in their CLIs, and the bot was simulated locally with Claude.</span></div><div class="numero"><b>22 out of 22</b><span>automated tests passed. The tests change the time, verify that a failed check blocks a push, submit the same prohibited command in the formats Claude and Codex use, check the log of who pushed and run the audit.</span></div><div class="numero"><b>1 lock, 2 terminals</b><span>at ARCKHÉ AI on December 9, 2026, the same hook used by Claude blocked a real command in Codex.</span></div></div>
+<p><a href="https://github.com/linnoff88-dev/arckhe-ia-mesmo-padrao/tree/main/provas">Read the four test outputs</a></p></div></section>
 <section id="perguntas"><div class="wrap"><div class="col"><p class="kicker">Questions</p><h2>Before you put it to work</h2>
   <div class="faq"><details><summary>Do I need to create a Telegram bot?</summary><p>You can run the test on your computer. The kit's bot mode simulates forwarding a message to the engine and returns a result in the terminal. The playbook explains where to connect the test to your existing bot.</p></details>
   <details><summary>I already use rules in Claude and Codex. Where do I start?</summary><p>Pick a rule that appears in both and move it to a shared reference file. Run the same case in both tools and compare the results.</p></details>
   <details><summary>Codex didn't block the command. What now?</summary><p>Codex asks you to approve a new hook once in the terminal. The hook runs only after you approve it. The playbook shows where to approve it and how to verify that both terminals block the same command.</p></details>
   <details><summary>Does this work for reports and publications?</summary><p>Yes. Replace the notice criteria with the fields and facts your workflow requires. Keep drafting, the check and the decision to publish as distinct steps.</p></details></div>
 </div></div></section>
-<section class="fecho"><div class="wrap"><h2>Which rule has one of your AI tools already forgotten?</h2><p>The kit is free and available online at <a href="https://inema.club">inema.club</a>.</p><div class="cta"><a class="btn" href="#comecar">Copy the prompt and get started</a></div></div></section>
+<section class="fecho"><div class="wrap"><h2>Which rule has one of your AI tools already forgotten?</h2><p>The kit is free and available online at <a href="https://linnoff88-dev.github.io/arckhe-ia-mesmo-padrao">arckhe</a>.</p><div class="cta"><a class="btn" href="#comecar">Copy the prompt and get started</a></div></div></section>
 </main>
-<footer><div class="wrap"><nav aria-label="Footer"><span>One Standard for AI · INEMA</span><a class="inema" href="https://inema.club">INEMA.CLUB</a><a href="https://github.com/inematds/ia-mesmo-padrao">GitHub</a></nav><button class="tema" id="tema" type="button">Light theme</button></div></footer>
+<footer><div class="wrap"><nav aria-label="Footer"><span>One Standard for AI · ARCKHÉ AI</span><a class="arckhe" href="https://linnoff88-dev.github.io/arckhe-ia-mesmo-padrao">ARCKHÉ AI</a><a href="https://github.com/linnoff88-dev/arckhe-ia-mesmo-padrao">GitHub</a></nav><button class="tema" id="tema" type="button">Light theme</button></div></footer>
 <script>
 /* Textos da interface (traduzir nas versões en/ e es/) */
 var T={temaClaro:'Light theme',temaEscuro:'Dark theme',copiado:'Copied',avisoCopiado:'Prompt copied.',selecione:'Select and copy the text',pausar:'Pause',repetir:'Replay'};

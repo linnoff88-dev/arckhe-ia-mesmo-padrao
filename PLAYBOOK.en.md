@@ -55,7 +55,7 @@ tests/test_juntos.py Tests for the lock, the hook and drift
 🧠 You do this.
 
 ```bash
-git clone https://github.com/inematds/ia-mesmo-padrao.git
+git clone https://github.com/linnoff88-dev/arckhe-ia-mesmo-padrao.git
 cd ia-mesmo-padrao
 python3 -m unittest discover -s tests -v
 ```
@@ -138,7 +138,7 @@ cat .padrao-confere
 
 The `.padrao-confere` file contains one line with the check command, which runs the test suite in this repository. If the check fails, Git blocks the push and reports why. The lock hands control back to the repository's existing local hooks, such as the git-lfs hook. To make a deliberate exception, use `PADRAO_LIBERA="<motivo>" git push`. The exception is recorded in `.git/padrao-trava.log`.
 
-The lock is only as good as its check. At INEMA, the old check did not look at the new guide structure, so the lock would have let a wrong guide through: it was tightened to measure the whole standard. Two rules prevent the same gap here: (1) every item in `PADRAO.md` has a test in `.padrao-confere`; (2) the exception (`PADRAO_LIBERA`, or any "skip the check" option) applies only to a closed list of old cases, never to new work. When the standard changes, keep a single template: move the old one to a history folder so no AI copies it by mistake.
+The lock is only as good as its check. At ARCKHÉ AI, the old check did not look at the new guide structure, so the lock would have let a wrong guide through: it was tightened to measure the whole standard. Two rules prevent the same gap here: (1) every item in `PADRAO.md` has a test in `.padrao-confere`; (2) the exception (`PADRAO_LIBERA`, or any "skip the check" option) applies only to a closed list of old cases, never to new work. When the standard changes, keep a single template: move the old one to a history folder so no AI copies it by mistake.
 
 **Every push leaves a trail.** Each line in `.git/padrao-trava.log` records the result, who pushed (`agente=claude`, `codex`, `humano`, or the name in `PADRAO_AGENTE` for any other agent), the rule version (`padrao=`, the first 12 characters of the `kit/PADRAO.md` hash), the commit and, when blocked, the reason. A delivery whose hash differs from the current `PADRAO.md` was made with the old rule: that is the sign of a session that needs to be reopened.
 

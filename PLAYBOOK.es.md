@@ -55,7 +55,7 @@ tests/test_juntos.py Pruebas del freno, del gancho y del drift
 🧠 Tú.
 
 ```bash
-git clone https://github.com/inematds/ia-mesmo-padrao.git
+git clone https://github.com/linnoff88-dev/arckhe-ia-mesmo-padrao.git
 cd ia-mesmo-padrao
 python3 -m unittest discover -s tests -v
 ```
@@ -138,7 +138,7 @@ cat .padrao-confere
 
 El archivo `.padrao-confere` contiene una línea con el comando de verificación (en este repositorio, la suite de pruebas). Si la verificación falla, el push se bloquea y aparece el motivo. El freno permite que se ejecuten los hooks locales que ya tenía el repositorio (como el de git-lfs). Si decides hacer una excepción, usa `PADRAO_LIBERA="<motivo>" git push`. La excepción queda registrada en `.git/padrao-trava.log`.
 
-El freno solo vale lo que mide la verificación. En INEMA, la verificación antigua no miraba la estructura nueva de la guía, y el freno habría dejado pasar una guía incorrecta: se endureció para medir el estándar completo. Dos reglas evitan el mismo hueco aquí: (1) cada punto de `PADRAO.md` tiene una prueba en `.padrao-confere`; (2) la excepción (`PADRAO_LIBERA`, o cualquier opción de "saltar la verificación") vale solo para una lista cerrada de casos antiguos, nunca para trabajo nuevo. Cuando cambie el estándar, deja una sola plantilla: mueve la antigua a una carpeta de historial para que ninguna IA la copie por error.
+El freno solo vale lo que mide la verificación. En ARCKHÉ AI, la verificación antigua no miraba la estructura nueva de la guía, y el freno habría dejado pasar una guía incorrecta: se endureció para medir el estándar completo. Dos reglas evitan el mismo hueco aquí: (1) cada punto de `PADRAO.md` tiene una prueba en `.padrao-confere`; (2) la excepción (`PADRAO_LIBERA`, o cualquier opción de "saltar la verificación") vale solo para una lista cerrada de casos antiguos, nunca para trabajo nuevo. Cuando cambie el estándar, deja una sola plantilla: mueve la antigua a una carpeta de historial para que ninguna IA la copie por error.
 
 **Cada envío deja rastro.** Cada línea de `.git/padrao-trava.log` indica el resultado, quién envió (`agente=claude`, `codex`, `humano`, o el nombre en `PADRAO_AGENTE` para cualquier otro agente), la versión de la regla (`padrao=`, los 12 primeros caracteres del hash de `kit/PADRAO.md`), el commit y, cuando bloquea, el motivo. Una entrega con un hash distinto del `PADRAO.md` actual se hizo con la regla vieja: es la señal de una sesión que hay que reabrir.
 
